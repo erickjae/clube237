@@ -2,10 +2,10 @@ import { createServerFn } from '@tanstack/react-start';
 import { z } from 'zod';
 import { reviewSchema } from '@/lib/club-rules';
 import { canModifyReview, reviewWriteError } from '@/lib/review-rules';
-import { clubAuth } from './club-auth';
+import { clubMemberAuth } from './club-auth';
 
 export const myReviews = createServerFn({ method: 'GET' })
-  .middleware([clubAuth])
+  .middleware([clubMemberAuth])
   .handler(async ({ context }) => {
     const { data: reviews, error } = await context.supabase
       .from('reviews')
@@ -44,7 +44,7 @@ export const myReviews = createServerFn({ method: 'GET' })
   });
 
 export const submitReview = createServerFn({ method: 'POST' })
-  .middleware([clubAuth])
+  .middleware([clubMemberAuth])
   .inputValidator(reviewSchema.extend({ movieId: z.string().uuid() }))
   .handler(async ({ data, context }) => {
     if (context.account.must_change_password) throw new Error('Altere sua senha provisória primeiro.');
@@ -63,7 +63,7 @@ export const submitReview = createServerFn({ method: 'POST' })
   });
 
 export const submitDirectReview = createServerFn({ method: 'POST' })
-  .middleware([clubAuth])
+  .middleware([clubMemberAuth])
   .inputValidator(reviewSchema.extend({ movieId: z.string().uuid() }))
   .handler(async ({ data, context }) => {
     if (context.account.must_change_password) throw new Error('Altere sua senha provisória primeiro.');
@@ -80,7 +80,7 @@ export const submitDirectReview = createServerFn({ method: 'POST' })
   });
 
 export const deleteReview = createServerFn({ method: 'POST' })
-  .middleware([clubAuth])
+  .middleware([clubMemberAuth])
   .inputValidator(z.object({ reviewId: z.string().uuid() }))
   .handler(async ({ data, context }) => {
     if (context.account.must_change_password) throw new Error('Altere sua senha provisória primeiro.');
@@ -110,7 +110,7 @@ export const deleteReview = createServerFn({ method: 'POST' })
   });
 
 export const myReviewsPage = createServerFn({ method: 'POST' })
-  .middleware([clubAuth])
+  .middleware([clubMemberAuth])
   .inputValidator(z.object({
     page: z.number().int().min(1).max(100000),
     search: z.string().trim().max(100),
@@ -143,7 +143,7 @@ export const myReviewsPage = createServerFn({ method: 'POST' })
 
 /** Update an existing review owned by the authenticated administrator. */
 export const updateMyReview = createServerFn({ method: 'POST' })
-  .middleware([clubAuth])
+  .middleware([clubMemberAuth])
   .inputValidator(reviewSchema.extend({ reviewId: z.string().uuid() }))
   .handler(async ({ data, context }) => {
     if (context.account.must_change_password) throw new Error('Altere sua senha provisória primeiro.');
