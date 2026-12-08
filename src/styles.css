@@ -677,3 +677,7 @@ button.dashboard-nav-entry:hover { color: var(--foreground); }
 .home-film-cards .review-card-tags svg { flex-shrink: 0; }
 .home-film-cards .review-card-content small { margin-top: 8px; }
 @media(max-width:760px) { .home-film-cards .review-card { min-height: 164px; gap: 12px; padding: 12px; } }
+
+.film-rank-badge { position:absolute; top:8px; left:8px; z-index:1; background:var(--primary); color:var(--primary-foreground); padding:5px 9px; border-radius:5px; font-size:13px; font-weight:700; line-height:1.2; }
+
+@media(max-width:760px) { .film-rank-badge { top:7px; left:7px; font-size:12px; padding:6px 7px; } .club-nav { flex-wrap:wrap; column-gap:12px; } }

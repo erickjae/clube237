@@ -5,11 +5,12 @@ export const catalogSearchSchema = z.object({
   genreId: uuidOrEmpty,
   administratorId: uuidOrEmpty,
   recommend: z.enum(['', 'yes', 'no']).catch(''),
-  sort: z.enum(['best', 'worst', 'most', 'title']).catch('best'),
+  sort: z.enum(['best', 'worst', 'most', 'title', 'recent']).catch('recent'),
   hideReviewed: z.boolean().catch(false),
   page: z.number().int().min(1).max(100000).catch(1),
 });
 export const movieDetailSearchSchema = z.object({
   fromCatalog: z.boolean().optional(),
+  fromRanking: z.boolean().optional(),
   catalog: catalogSearchSchema.optional(),
 });

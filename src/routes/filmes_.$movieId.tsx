@@ -17,7 +17,7 @@ export const Route = createFileRoute('/filmes_/$movieId')({
 
 function MovieDetails() {
   const { movieId } = Route.useParams();
-  const { catalog } = Route.useSearch();
+  const { catalog, fromRanking } = Route.useSearch();
   const { data } = useSuspenseQuery(catalogOptions);
   const movie = data.movies.find(item => item.id === movieId);
   const reviews = data.reviews.filter(item => item.movie_id === movieId)
@@ -36,7 +36,7 @@ function MovieDetails() {
     { label: 'Compra', items: providers.buy },
   ] : [];
   return <ClubShell><div className="container-club movie-detail">
-    <Link to="/filmes" search={catalog ?? catalogSearchSchema.parse({})} resetScroll={!catalog} className="movie-back">← Voltar aos filmes</Link>
+    <Link to={fromRanking ? "/ranking" : "/filmes"} search={catalog ?? catalogSearchSchema.parse({})} resetScroll={!catalog} className="movie-back">{fromRanking ? "← Voltar ao ranking" : "← Voltar aos filmes"}</Link>
     {!movie ? <div className="empty-club"><h1>Filme não encontrado</h1><p>Não foi possível localizar as informações deste filme.</p></div> :
       <><div className="movie-detail-heading">
         {movie.poster_path ? <img src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`} alt={`Pôster de ${movie.title}`} /> : <div className="movie-detail-placeholder"><Film /></div>}
