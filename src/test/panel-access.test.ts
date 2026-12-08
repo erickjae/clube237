@@ -14,9 +14,9 @@ describe('Panel access rules', () => {
     expect(canAccessPanel('admin', '/admin')).toBe(false);
   });
 
-  it('allows the owner into both panels', () => {
+  it('allows the owner only into the management panel', () => {
     expect(canAccessPanel('owner', '/admin')).toBe(true);
-    expect(canAccessPanel('owner', '/painel')).toBe(true);
+    expect(canAccessPanel('owner', '/painel')).toBe(false);
   });
 
   it('allows an active administrator only into /painel', () => {
