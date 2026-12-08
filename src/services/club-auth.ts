@@ -10,3 +10,8 @@ export const clubAuth = createMiddleware({ type: 'function' }).middleware([requi
   if (!role) throw new Error('Conta sem permissão.');
   return next({ context: { account, role: role.role } });
 });
+
+export const clubMemberAuth = createMiddleware({ type: 'function' }).middleware([clubAuth]).server(async ({ context, next }) => {
+  if (context.role !== 'admin' || context.account.must_change_password) throw new Error('Acesso exclusivo de membros ativos com senha pessoal.');
+  return next();
+});
