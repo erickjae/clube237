@@ -31,7 +31,7 @@ const filmPageInput = z.object({
   genreId: z.string().uuid().nullable().default(null),
   administratorId: z.string().uuid().nullable().default(null),
   recommend: z.boolean().nullable().default(null),
-  sort: z.enum(['best', 'worst', 'most', 'title']).default('best'),
+  sort: z.enum(['best', 'worst', 'most', 'title', 'recent', 'ranking']).default('recent'),
   hideReviewed: z.boolean().default(false),
   accessToken: z.string().max(4096).optional(),
 });
@@ -60,7 +60,7 @@ export const publicFilmsPage = createServerFn({ method: 'POST' })
     if (error) throw new Error('Não foi possível carregar a página de filmes.');
     return result as unknown as {
       total: number;
-      movies: Array<{ id: string; title: string; poster_path: string | null; release_date: string; review_count: number; average_rating: number; genres: string[] }>;
+      movies: Array<{ id: string; title: string; poster_path: string | null; release_date: string; review_count: number; average_rating: number; rank: number; genres: string[] }>;
     };
   });
 
