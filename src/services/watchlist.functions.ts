@@ -1,10 +1,10 @@
 import { createServerFn } from '@tanstack/react-start';
 import { z } from 'zod';
 import { canModifyWatchlistEntry, watchlistWriteError } from '@/lib/watchlist-rules';
-import { clubAuth } from './club-auth';
+import { clubMemberAuth } from './club-auth';
 
 export const myWatchlist = createServerFn({ method: 'GET' })
-  .middleware([clubAuth])
+  .middleware([clubMemberAuth])
   .handler(async ({ context }) => {
     const { data: entries, error } = await context.supabase
       .from('watchlist')
@@ -40,7 +40,7 @@ export const myWatchlist = createServerFn({ method: 'GET' })
   });
 
 export const addToWatchlist = createServerFn({ method: 'POST' })
-  .middleware([clubAuth])
+  .middleware([clubMemberAuth])
   .inputValidator(z.object({ movieId: z.string().uuid() }))
   .handler(async ({ data, context }) => {
     if (context.account.must_change_password) throw new Error('Altere sua senha provisória primeiro.');
@@ -56,7 +56,7 @@ export const addToWatchlist = createServerFn({ method: 'POST' })
   });
 
 export const removeFromWatchlist = createServerFn({ method: 'POST' })
-  .middleware([clubAuth])
+  .middleware([clubMemberAuth])
   .inputValidator(z.object({ entryId: z.string().uuid() }))
   .handler(async ({ data, context }) => {
     if (context.account.must_change_password) throw new Error('Altere sua senha provisória primeiro.');
