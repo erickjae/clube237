@@ -1,6 +1,6 @@
 import { createServerFn } from '@tanstack/react-start';
 import { z } from 'zod';
-import { clubAuth } from './club-auth';
+import { clubMemberAuth } from './club-auth';
 
 const profileInput = z.object({
   displayName: z.string().trim().min(2).max(60),
@@ -9,7 +9,7 @@ const profileInput = z.object({
   favoriteGenreIds: z.array(z.string().uuid()).max(5),
 });
 
-export const myProfile = createServerFn({ method: 'POST' }).middleware([clubAuth])
+export const myProfile = createServerFn({ method: 'POST' }).middleware([clubMemberAuth])
   .handler(async ({ context }) => {
     if (context.role !== 'admin') throw new Error('Somente administradores possuem perfil público.');
     const [profile, genres] = await Promise.all([
@@ -26,7 +26,7 @@ export const myProfile = createServerFn({ method: 'POST' }).middleware([clubAuth
     };
   });
 
-export const saveMyProfile = createServerFn({ method: 'POST' }).middleware([clubAuth])
+export const saveMyProfile = createServerFn({ method: 'POST' }).middleware([clubMemberAuth])
   .inputValidator(profileInput)
   .handler(async ({ context, data }) => {
     if (context.role !== 'admin' || context.account.must_change_password) throw new Error('Conta sem permissão para editar o perfil.');
