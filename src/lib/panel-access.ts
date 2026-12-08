@@ -8,7 +8,7 @@ export function panelDestination(role: string): PanelPath | null {
 }
 
 export function canAccessPanel(role: string, panel: PanelPath): boolean {
-  if (role === 'owner') return true;
+  if (role === 'owner') return panel === '/admin';
   return role === 'admin' && panel === '/painel';
 }
 
